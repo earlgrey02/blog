@@ -7,14 +7,8 @@ svg[id^='mermaid-'] {
     font-size: 0.875rem !important;
   }
 
-  & :is(.messageText, .loopText, .labelText, .noteText),
-  & [class$='-axis'] .title text {
+  & :is(.messageText, .loopText, .labelText, .noteText) {
     font-weight: 500 !important;
-  }
-
-  & .chart-title text {
-    font-size: 1rem !important;
-    font-weight: 600 !important;
   }
 
   .post-content & {
@@ -54,7 +48,7 @@ svg[id^='mermaid-'] {
       stroke-width: 0.078125rem !important;
     }
 
-    & :is(.actor, .labelBox, .note, .activation0, .activation1, .activation2) {
+    & :is(:where(rect).actor, .labelBox, .note, .activation0, .activation1, .activation2) {
       fill: var(--color-accent-soft) !important;
       stroke: var(--color-accent) !important;
       stroke-width: 0.09375rem !important;
@@ -107,49 +101,10 @@ svg[id^='mermaid-'] {
       fill: var(--color-accent-soft) !important;
     }
 
-    &[aria-roledescription='xychart'] {
-      & .background {
-        fill: transparent !important;
-      }
-
-      & [class$='-axis'] path {
-        stroke: var(--color-border-strong) !important;
-        stroke-width: 0.0625rem !important;
-      }
-
-      & [class$='-axis'] .label text {
-        fill: var(--color-muted) !important;
-      }
-
-      & .plot > g {
-        --plot-color: var(--color-accent);
-      }
-
-      & .plot > g:nth-child(3n + 2) {
-        --plot-color: var(--color-highlight);
-      }
-
-      & .plot > g:nth-child(3n + 3) {
-        --plot-color: var(--color-muted);
-      }
-
-      & .plot [class^='line-plot-'] > path {
-        stroke: var(--plot-color) !important;
-        stroke-width: 0.15625rem !important;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      & .plot [class^='bar-plot-'] > rect {
-        fill: var(--plot-color) !important;
-        stroke: none !important;
-      }
-    }
-
     .dark & {
       box-shadow: 0 1.125rem 2.8125rem rgb(0 0 0 / 18%);
 
-      & :is(.actor, .labelBox) {
+      & :is(:where(rect).actor, .labelBox) {
         fill: var(--color-tag) !important;
       }
 
